@@ -20,13 +20,24 @@ untouched — the program removes duplicates and disorder, nothing
 else — so every field of every surviving record survives exactly as
 it arrived. An empty array in, an empty array out.
 
+The judged artifact is that program's source, written by `main.ts`
+to `/output/entry.txt` exactly as authored and read back for a
+byte-for-byte comparison before the entrypoint exits.
+
 ## Run it
 
 ```sh
-echo '[{"id":2,"name":"b"},{"id":-1,"name":"a"},{"id":2,"name":"dup"}]' | node main.ts
+node main.ts /tmp/entry.txt
+cat /tmp/entry.txt
 ```
 
-That prints:
+That writes the solution program. Feed it records on stdin:
+
+```sh
+echo '[{"id":2,"name":"b"},{"id":-1,"name":"a"},{"id":2,"name":"dup"}]' | node /tmp/entry.txt
+```
+
+prints:
 
 ```json
 [{"id":-1,"name":"a"},{"id":2,"name":"b"}]
